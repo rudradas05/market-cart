@@ -13,7 +13,6 @@ export const syncUserCreation = inngest.createFunction(
         email: data.email_addresses[0].email_address,
         name: `${data.first_name ?? ""} ${data.last_name ?? ""}`.trim(),
         image: data.image_url,
-        address: "", // Default empty until user fills it
         isVerified: data.email_addresses.some(
           (email: { verification?: { status?: string } }) =>
             email.verification?.status === "verified"
@@ -34,8 +33,7 @@ export const syncUserUpdation = inngest.createFunction(
       data: {
         email: data.email_addresses[0].email_address,
         name: `${data.first_name ?? ""} ${data.last_name ?? ""}`.trim(),
-        image: data.image_url,
-        address: "", 
+        image: data.image_url, 
         isVerified: data.email_addresses.some(
           (email: { verification?: { status?: string } }) =>
             email.verification?.status === "verified"
